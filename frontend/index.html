@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wordburn</title>
+    <link rel="stylesheet" href="/styles.css?v=1" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="game-header">
+        <div>
+          <p class="eyebrow">Thermal Word Duel</p>
+          <h1>Wordburn</h1>
+          <p class="subtitle">Burn through the clues and crack the secret word.</p>
+        </div>
+        <div class="controls">
+          <label for="wordLength">Word length</label>
+          <select id="wordLength">
+            <option value="4">4 letters</option>
+            <option value="5" selected>5 letters</option>
+            <option value="6">6 letters</option>
+          </select>
+          <a class="button-link icon-button" href="/how-to-play" aria-label="How to play" title="How to play">
+            <span class="icon">?</span>
+          </a>
+          <button id="startButton">Start Game</button>
+        </div>
+      </header>
+
+      <section class="status-panel" aria-live="polite">
+        <div id="statusMessage">Choose a length and start a new round.</div>
+        <div class="meta-row">
+          <span id="sessionBadge">Session: idle</span>
+          <span id="attemptBadge">Row: 0</span>
+        </div>
+      </section>
+
+      <section class="legend-card" aria-label="Color legend">
+        <h2>How the colors work</h2>
+        <div class="legend-list">
+          <div class="legend-item"><span class="legend-swatch green"></span><span>Green = correct letter in the correct spot</span></div>
+          <div class="legend-item"><span class="legend-swatch orange"></span><span>Orange = very close, just 1–2 letters away</span></div>
+          <div class="legend-item"><span class="legend-swatch yellow"></span><span>Yellow = warm, about 3–5 letters away</span></div>
+          <div class="legend-item"><span class="legend-swatch blue"></span><span>Blue = cold, 6+ letters away</span></div>
+        </div>
+      </section>
+
+      <section class="board-wrapper">
+        <div id="board" class="board" aria-label="Guess board"></div>
+      </section>
+
+      <section class="keyboard" aria-label="On-screen keyboard">
+        <div id="keyboard" class="keyboard-row"></div>
+      </section>
+    </main>
+
+    <div id="splashScreen" class="splash-screen">
+      <div class="splash-card">
+        <p class="eyebrow">Wordburn</p>
+        <h2>Burn through the clues.</h2>
+        <p>Guess the hidden word using the heat of the letters and beat the board.</p>
+        <div class="splash-actions">
+          <button id="enterGameButton">Play Now</button>
+          <a class="button-link secondary icon-button" href="/how-to-play" aria-label="How to play" title="How to play">
+            <span class="icon">?</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <input id="hiddenInput" class="hidden-input" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-hidden="true" />
+
+    <div id="resultModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+      <div class="modal-card">
+        <h2 id="resultTitle">Round complete</h2>
+        <p id="resultMessage">The round has ended.</p>
+        <button id="playAgainButton">Play again</button>
+      </div>
+    </div>
+
+    <script src="/app.js?v=1"></script>
+  </body>
+</html>

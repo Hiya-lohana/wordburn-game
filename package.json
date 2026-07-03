@@ -1,0 +1,12 @@
+{
+  "name": "false-fahrenheit",
+  "version": "1.0.0",
+  "description": "A web-based word game built with Node.js, Express, and vanilla JavaScript",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
